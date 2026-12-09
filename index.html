@@ -213,9 +213,7 @@
   .icon-btn:active { transform: scale(0.93); }
 
   /* Balance Section */
-  .hero-bal-wrap {
-    margin-bottom: 11px;
-  }
+  .hero-bal-wrap { margin-bottom: 11px; }
   .hero-label-row {
     display: flex;
     align-items: center;
@@ -314,18 +312,18 @@
   .act-cell:active .act-round { transform: scale(0.94); }
   .act-txt { font-size: 10.5px; font-weight: 600; color: var(--text); }
 
-  /* Quick Buy, Convert & Sell Strip */
+  /* Quick Buy, Convert, Sell & P2P Strip */
   .trade-strip {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 7px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
     margin-bottom: 11px;
   }
   .trade-btn {
     height: 36px;
     border-radius: 8px;
     border: none;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -336,6 +334,7 @@
   .trade-btn:active { transform: scale(0.97); }
   .trade-btn.buy { background: var(--green); color: #0B0E11; }
   .trade-btn.convert { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+  .trade-btn.p2p { background: rgba(240, 185, 11, 0.16); color: var(--gold); border: 1px solid rgba(240, 185, 11, 0.42); }
   .trade-btn.sell { background: var(--red); color: #FFFFFF; }
 
   /* Search & Clean Filter Row */
@@ -372,7 +371,7 @@
   }
   .cat-filter-row::-webkit-scrollbar { display: none; }
   .cat-pill {
-    padding: 5px 11px;
+    padding: 5px 10px;
     border-radius: 7px;
     background: var(--card);
     border: 1px solid var(--border);
@@ -382,11 +381,25 @@
     white-space: nowrap;
     cursor: pointer;
     line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   .cat-pill.active {
     background: rgba(240, 185, 11, 0.16);
     border-color: rgba(240, 185, 11, 0.5);
     color: var(--gold);
+  }
+  .pill-logo {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5px;
+    font-weight: 900;
+    flex-shrink: 0;
   }
 
   /* Tabs */
@@ -457,19 +470,25 @@
   }
   .net-badge {
     position: absolute;
-    right: -2px;
-    bottom: -2px;
-    width: 15px;
+    right: -3px;
+    bottom: -3px;
+    min-width: 17px;
     height: 15px;
-    border-radius: 50%;
+    padding: 0 3px;
+    border-radius: 6px;
     background: #10151C;
     border: 1px solid rgba(255,255,255,0.24);
-    font-size: 7.5px;
+    font-size: 7.2px;
     font-weight: 800;
     color: #EAECEF;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .net-badge.trc {
+    background: #162320;
+    border-color: rgba(38, 161, 123, 0.7);
+    color: #34D399;
   }
   .r-name {
     font-size: 13px;
@@ -494,6 +513,15 @@
     font-weight: 700;
     color: var(--muted);
     background: var(--elevated);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .trc-pill {
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #34D399;
+    background: rgba(38, 161, 123, 0.16);
+    border: 1px solid rgba(38, 161, 123, 0.35);
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -542,7 +570,7 @@
     margin-bottom: 9px;
   }
   .tm-pill {
-    padding: 5px 14px;
+    padding: 5px 12px;
     font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
@@ -662,6 +690,144 @@
   .pos-tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
   .pos-tag.long { background: rgba(14,203,129,0.16); color: var(--green); }
   .pos-tag.short { background: rgba(246,70,93,0.16); color: var(--red); }
+
+  /* P2P Marketplace Styles */
+  .p2p-summary-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .p2p-summary-strip strong { color: var(--text); }
+  .p2p-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .p2p-side-box {
+    display: inline-flex;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+  }
+  .p2p-side-btn {
+    padding: 6px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .p2p-side-btn.active-buy { background: var(--green); color: #0B0E11; }
+  .p2p-side-btn.active-sell { background: var(--red); color: #FFFFFF; }
+  .p2p-asset-pills { display: flex; gap: 5px; overflow-x: auto; }
+  .p2p-asset-pills::-webkit-scrollbar { display: none; }
+  .p2p-ad-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    transition: border-color 0.15s ease;
+  }
+  .p2p-ad-card:hover { border-color: rgba(240, 185, 11, 0.28); }
+  .p2p-ad-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    gap: 6px;
+  }
+  .p2p-merchant {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 0;
+  }
+  .p2p-m-av-wrap { position: relative; width: 26px; height: 26px; flex-shrink: 0; }
+  .p2p-m-av {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--elevated);
+    border: 1px solid rgba(240,185,11,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .p2p-online-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 1.5px solid var(--card);
+  }
+  .p2p-stats { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .p2p-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .p2p-price-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .p2p-unit-price { font-size: 16.5px; font-weight: 800; color: #FFFFFF; }
+  .p2p-unit-price small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .p2p-meta-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .p2p-foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .p2p-pay-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .p2p-pay-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--elevated);
+    color: var(--text);
+    border-left: 2px solid var(--gold);
+  }
+  .p2p-action-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .p2p-action-btn.buy { background: var(--green); color: #0B0E11; }
+  .p2p-action-btn.sell { background: var(--red); color: #FFFFFF; }
 
   /* Markets Boost & Primary CTA */
   .boost-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
@@ -1055,12 +1221,12 @@
           </div>
           <div class="wallet-title-wrap">
             <span class="user-name"><span id="headerDisplayName">EMON HOSSEN</span> <span class="verified-tick">✔</span></span>
-            <span class="net-sub" id="headerSubRole">Verified Account</span>
+            <span class="net-sub" id="headerSubRole">Verified Account • TRC20 Ready</span>
           </div>
         </div>
 
         <div class="header-icons">
-          <button class="curr-pill" id="currToggleBtn" onclick="toggleCurrency()">USD</button>
+          <button class="curr-pill" id="currToggleBtn" onclick="toggleCurrency()">BDT</button>
           <button class="icon-btn" title="Scan QR" onclick="openScannerModal()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
@@ -1106,7 +1272,7 @@
         </div>
         <div class="pt-box">
           <div class="pt-lbl">Assets</div>
-          <div class="pt-val" id="ptCoinTotal">100 Assets</div>
+          <div class="pt-val" id="ptCoinTotal">101 Assets</div>
         </div>
         <div class="pt-box">
           <div class="pt-lbl">Account</div>
@@ -1124,13 +1290,13 @@
           </div>
           <span class="act-txt">Send</span>
         </div>
-        <div class="act-cell" onclick="openReceiveModal()">
+        <div class="act-cell" onclick="openReceiveModal('TRC20')">
           <div class="act-round">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
               <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
             </svg>
           </div>
-          <span class="act-txt">Receive</span>
+          <span class="act-txt">TRC20</span>
         </div>
         <div class="act-cell" onclick="openScannerModal()">
           <div class="act-round" style="border-color: rgba(240,185,11,0.42); color: var(--gold);">
@@ -1159,10 +1325,11 @@
         </div>
       </div>
 
-      <!-- BUY, CONVERT & SELL COINS STRIP -->
+      <!-- BUY, CONVERT, P2P & SELL STRIP -->
       <div class="trade-strip">
         <button class="trade-btn buy" onclick="openTradeModal('buy')">Buy</button>
         <button class="trade-btn convert" onclick="openConvertModal()">Convert</button>
+        <button class="trade-btn p2p" onclick="openP2PQuick()">P2P</button>
         <button class="trade-btn sell" onclick="openTradeModal('sell')">Sell</button>
       </div>
 
@@ -1171,12 +1338,13 @@
         <svg class="search-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input type="text" class="search-inp" id="tokenSearchInp" placeholder="Search coin or company (Samsung, Google, ChatGPT...)" oninput="renderAll()">
+        <input type="text" class="search-inp" id="tokenSearchInp" placeholder="Search TRC20, Samsung, Google, ChatGPT..." oninput="renderAll()">
       </div>
 
       <!-- CLEAN ALIGNED CATEGORY PILLS -->
       <div class="cat-filter-row">
         <div class="cat-pill active" id="wcat-all" onclick="setWalletCategory('all', this)">All</div>
+        <div class="cat-pill" id="wcat-trc20" onclick="setWalletCategory('trc20', this)"><span class="pill-logo" style="background:#26A17B;color:#fff;">₮</span>TRC20</div>
         <div class="cat-pill" id="wcat-stocks" onclick="setWalletCategory('stocks', this)">Companies & Stocks</div>
         <div class="cat-pill" id="wcat-ai" onclick="setWalletCategory('ai', this)">AI & Tech</div>
         <div class="cat-pill" id="wcat-meme" onclick="setWalletCategory('meme', this)">Crypto & Meme</div>
@@ -1194,129 +1362,169 @@
       <div class="item-col" id="walletHistoryList" style="display:none;"></div>
     </div>
 
-    <!-- PAGE 2: LIVE TRADING CHART (SPOT & FUTURES) -->
+    <!-- PAGE 2: LIVE TRADING CHART (SPOT, FUTURES & P2P) -->
     <div class="page hidden-page" id="pageChart">
       <div class="page-top">
         <div class="page-h">Pro Exchange Terminal</div>
         <div class="live-chip" onclick="connectBinanceSocket()">Sync WSS</div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px;">
         <div class="trade-mode-switcher" style="margin-bottom:0;">
           <div class="tm-pill active" id="tmSpot" onclick="setExchangeMode('Spot', this)">Spot</div>
-          <div class="tm-pill" id="tmFutures" onclick="setExchangeMode('Futures', this)">Futures USDⓈ-M</div>
+          <div class="tm-pill" id="tmFutures" onclick="setExchangeMode('Futures', this)">Futures</div>
+          <div class="tm-pill" id="tmP2P" onclick="setExchangeMode('P2P', this)">P2P</div>
         </div>
-        <span style="font-size:11px; color:var(--gold); font-weight:700; cursor:pointer;" onclick="openTransferModal()">⇄ Transfer Funds</span>
+        <span style="font-size:11px; color:var(--gold); font-weight:700; cursor:pointer; white-space:nowrap;" onclick="openTransferModal()">⇄ Transfer</span>
       </div>
 
-      <div class="chart-header-card">
-        <div class="ch-top-row">
-          <select class="pair-select-box" id="chartPairSel" onchange="changeChartPair()"></select>
-          <div style="text-align:right;">
-            <div style="font-size:16.5px; font-weight:700;" id="chartLivePrice">$94,250.00</div>
-            <div style="font-size:11px; font-weight:600; color:var(--green);" id="chartLiveChg">+3.42%</div>
-          </div>
-        </div>
-
-        <div class="ch-stats-grid">
-          <div>24h High <strong id="chartHigh">$95,120.00</strong></div>
-          <div>24h Low <strong id="chartLow">$91,480.00</strong></div>
-          <div>24h Vol <strong id="chartVol">$42.85B</strong></div>
-        </div>
-      </div>
-
-      <div class="tf-bar">
-        <div class="tf-group">
-          <button class="tf-btn" onclick="setTimeframe('1m', this)">1m</button>
-          <button class="tf-btn" onclick="setTimeframe('5m', this)">5m</button>
-          <button class="tf-btn active" onclick="setTimeframe('15m', this)">15m</button>
-          <button class="tf-btn" onclick="setTimeframe('1H', this)">1H</button>
-          <button class="tf-btn" onclick="setTimeframe('4H', this)">4H</button>
-          <button class="tf-btn" onclick="setTimeframe('1D', this)">1D</button>
-        </div>
-        <button class="tf-btn" id="chartModeBtn" style="color:var(--gold);" onclick="toggleChartType()">Candles</button>
-      </div>
-
-      <div class="chart-canvas-wrap">
-        <canvas id="tradeChartCanvas"></canvas>
-        <div class="chart-hover-readout">
-          <span id="chartCandleO">O: --</span>
-          <span id="chartCandleH">H: --</span>
-          <span id="chartCandleL">L: --</span>
-          <span id="chartCandleC">C: --</span>
-        </div>
-      </div>
-
-      <div class="ob-grid">
-        <div class="ob-panel">
-          <div class="ob-title"><span>Bid Price</span><span>Amount</span></div>
-          <div id="bidsList"></div>
-        </div>
-        <div class="ob-panel">
-          <div class="ob-title"><span>Ask Price</span><span>Amount</span></div>
-          <div id="asksList"></div>
-        </div>
-      </div>
-
-      <div class="recent-trades-card">
-        <div class="rt-head"><span>Recent Trades</span><span>Amount</span><span>Time</span></div>
-        <div id="recentTradesList"></div>
-      </div>
-
-      <div class="spot-order-card">
-        <div class="spot-side-tabs">
-          <button type="button" class="side-tab buy-active" id="spotBuyTab" onclick="setSpotSide('buy')">Buy / Long</button>
-          <button type="button" class="side-tab" id="spotSellTab" onclick="setSpotSide('sell')">Sell / Short</button>
-        </div>
-        <div class="order-type-row">
-          <span>Order Type</span>
-          <div class="order-type-pills">
-            <span class="ot-pill active" id="otMarket" onclick="setOrderType('Market', this)">Market</span>
-            <span class="ot-pill" id="otLimit" onclick="setOrderType('Limit', this)">Limit</span>
-          </div>
-        </div>
-
-        <div id="futuresLeverageBox" style="display:none; margin-bottom:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;">
-            <span>Cross Margin Leverage</span>
-            <strong style="color:var(--gold);" id="levValueLabel">20x</strong>
-          </div>
-          <input type="range" min="1" max="125" value="20" style="width:100%; accent-color:var(--gold);" oninput="updateLeverage(this.value)">
-          <div class="m-row2" style="margin-top:6px;">
-            <div>
-              <label class="m-lbl" style="margin-bottom:2px;">Take Profit ($)</label>
-              <input type="number" step="any" class="m-inp" style="margin-bottom:0; padding:7px 9px; font-size:12px;" id="futTpInp" placeholder="Optional TP">
+      <!-- SPOT & FUTURES TERMINAL -->
+      <div id="spotFuturesTerminalBox">
+        <div class="chart-header-card">
+          <div class="ch-top-row">
+            <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
+              <div id="chartPairLogoWrap"></div>
+              <select class="pair-select-box" id="chartPairSel" onchange="changeChartPair()"></select>
             </div>
-            <div>
-              <label class="m-lbl" style="margin-bottom:2px;">Stop Loss ($)</label>
-              <input type="number" step="any" class="m-inp" style="margin-bottom:0; padding:7px 9px; font-size:12px;" id="futSlInp" placeholder="Optional SL">
+            <div style="text-align:right; flex-shrink:0;">
+              <div style="font-size:16.5px; font-weight:700;" id="chartLivePrice">$94,250.00</div>
+              <div style="font-size:11px; font-weight:600; color:var(--green);" id="chartLiveChg">+3.42%</div>
             </div>
           </div>
+
+          <div class="ch-stats-grid">
+            <div>24h High <strong id="chartHigh">$95,120.00</strong></div>
+            <div>24h Low <strong id="chartLow">$91,480.00</strong></div>
+            <div>24h Vol <strong id="chartVol">$42.85B</strong></div>
+          </div>
         </div>
 
-        <div id="limitPriceWrap" style="display:none;">
-          <input type="number" step="any" class="m-inp" style="margin-bottom:8px;" id="spotLimitPrice" placeholder="Limit Price (USDT)">
+        <div class="tf-bar">
+          <div class="tf-group">
+            <button class="tf-btn" onclick="setTimeframe('1m', this)">1m</button>
+            <button class="tf-btn" onclick="setTimeframe('5m', this)">5m</button>
+            <button class="tf-btn active" onclick="setTimeframe('15m', this)">15m</button>
+            <button class="tf-btn" onclick="setTimeframe('1H', this)">1H</button>
+            <button class="tf-btn" onclick="setTimeframe('4H', this)">4H</button>
+            <button class="tf-btn" onclick="setTimeframe('1D', this)">1D</button>
+          </div>
+          <button class="tf-btn" id="chartModeBtn" style="color:var(--gold);" onclick="toggleChartType()">Candles</button>
         </div>
 
-        <input type="number" step="0.01" class="m-inp" style="margin-bottom:6px;" id="spotOrderAmt" placeholder="Margin / Amount (USD)" oninput="updateEstQty()">
-
-        <div class="pct-quick-row">
-          <div class="pct-pill" onclick="fillSpotPct(0.25)">25%</div>
-          <div class="pct-pill" onclick="fillSpotPct(0.50)">50%</div>
-          <div class="pct-pill" onclick="fillSpotPct(0.75)">75%</div>
-          <div class="pct-pill" onclick="fillSpotPct(1.0)">100%</div>
+        <div class="chart-canvas-wrap">
+          <canvas id="tradeChartCanvas"></canvas>
+          <div class="chart-hover-readout">
+            <span id="chartCandleO">O: --</span>
+            <span id="chartCandleH">H: --</span>
+            <span id="chartCandleL">L: --</span>
+            <span id="chartCandleC">C: --</span>
+          </div>
         </div>
 
-        <div class="est-qty-line">
-          <span>Est. Position Size</span>
-          <strong id="spotEstQty">0.0000</strong>
+        <div class="ob-grid">
+          <div class="ob-panel">
+            <div class="ob-title"><span>Bid Price</span><span>Amount</span></div>
+            <div id="bidsList"></div>
+          </div>
+          <div class="ob-panel">
+            <div class="ob-title"><span>Ask Price</span><span>Amount</span></div>
+            <div id="asksList"></div>
+          </div>
         </div>
-        <button type="button" class="m-b m-buy" style="width:100%;" id="spotExecBtn" onclick="executeSpotChartOrder()">Buy BTC</button>
+
+        <div class="recent-trades-card">
+          <div class="rt-head"><span>Recent Trades</span><span>Amount</span><span>Time</span></div>
+          <div id="recentTradesList"></div>
+        </div>
+
+        <div class="spot-order-card">
+          <div class="spot-side-tabs">
+            <button type="button" class="side-tab buy-active" id="spotBuyTab" onclick="setSpotSide('buy')">Buy / Long</button>
+            <button type="button" class="side-tab" id="spotSellTab" onclick="setSpotSide('sell')">Sell / Short</button>
+          </div>
+          <div class="order-type-row">
+            <span>Order Type</span>
+            <div class="order-type-pills">
+              <span class="ot-pill active" id="otMarket" onclick="setOrderType('Market', this)">Market</span>
+              <span class="ot-pill" id="otLimit" onclick="setOrderType('Limit', this)">Limit</span>
+            </div>
+          </div>
+
+          <div id="futuresLeverageBox" style="display:none; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;">
+              <span>Cross Margin Leverage</span>
+              <strong style="color:var(--gold);" id="levValueLabel">20x</strong>
+            </div>
+            <input type="range" min="1" max="125" value="20" style="width:100%; accent-color:var(--gold);" oninput="updateLeverage(this.value)">
+            <div class="m-row2" style="margin-top:6px;">
+              <div>
+                <label class="m-lbl" style="margin-bottom:2px;">Take Profit ($)</label>
+                <input type="number" step="any" class="m-inp" style="margin-bottom:0; padding:7px 9px; font-size:12px;" id="futTpInp" placeholder="Optional TP">
+              </div>
+              <div>
+                <label class="m-lbl" style="margin-bottom:2px;">Stop Loss ($)</label>
+                <input type="number" step="any" class="m-inp" style="margin-bottom:0; padding:7px 9px; font-size:12px;" id="futSlInp" placeholder="Optional SL">
+              </div>
+            </div>
+          </div>
+
+          <div id="limitPriceWrap" style="display:none;">
+            <input type="number" step="any" class="m-inp" style="margin-bottom:8px;" id="spotLimitPrice" placeholder="Limit Price (USDT)">
+          </div>
+
+          <input type="number" step="0.01" class="m-inp" style="margin-bottom:6px;" id="spotOrderAmt" placeholder="Margin / Amount (USD)" oninput="updateEstQty()">
+
+          <div class="pct-quick-row">
+            <div class="pct-pill" onclick="fillSpotPct(0.25)">25%</div>
+            <div class="pct-pill" onclick="fillSpotPct(0.50)">50%</div>
+            <div class="pct-pill" onclick="fillSpotPct(0.75)">75%</div>
+            <div class="pct-pill" onclick="fillSpotPct(1.0)">100%</div>
+          </div>
+
+          <div class="est-qty-line">
+            <span>Est. Position Size</span>
+            <strong id="spotEstQty">0.0000</strong>
+          </div>
+          <button type="button" class="m-b m-buy" style="width:100%;" id="spotExecBtn" onclick="executeSpotChartOrder()">Buy BTC</button>
+        </div>
+
+        <div id="futuresPositionsSection" style="display:none;">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">Open Positions</div>
+          <div id="openPositionsList"></div>
+        </div>
       </div>
 
-      <div id="futuresPositionsSection" style="display:none;">
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">Open Positions</div>
-        <div id="openPositionsList"></div>
+      <!-- BINANCE P2P MARKETPLACE VIEW -->
+      <div id="p2pTerminalBox" style="display:none;">
+        <div class="p2p-top-bar">
+          <div class="p2p-side-box">
+            <div class="p2p-side-btn active-buy" id="p2pBuyBtn" onclick="setP2PSide('buy')">Buy</div>
+            <div class="p2p-side-btn" id="p2pSellBtn" onclick="setP2PSide('sell')">Sell</div>
+          </div>
+          <div class="p2p-asset-pills">
+            <div class="cat-pill active" id="p2pAsset-USDT" onclick="setP2PAsset('USDT', this)"><span class="pill-logo" style="background:#26A17B;color:#fff;">₮</span>USDT</div>
+            <div class="cat-pill" id="p2pAsset-BTC" onclick="setP2PAsset('BTC', this)"><span class="pill-logo" style="background:#F7931A;color:#fff;">₿</span>BTC</div>
+            <div class="cat-pill" id="p2pAsset-BNB" onclick="setP2PAsset('BNB', this)"><span class="pill-logo" style="background:#F0B90B;color:#0B0E11;">B</span>BNB</div>
+            <div class="cat-pill" id="p2pAsset-ETH" onclick="setP2PAsset('ETH', this)"><span class="pill-logo" style="background:#627EEA;color:#fff;">Ξ</span>ETH</div>
+            <div class="cat-pill" id="p2pAsset-TRX" onclick="setP2PAsset('TRX', this)"><span class="pill-logo" style="background:#EF0027;color:#fff;">T</span>TRX</div>
+          </div>
+        </div>
+
+        <div class="cat-filter-row" style="margin-bottom:7px;">
+          <div class="cat-pill active" id="p2pPay-ALL" onclick="setP2PPayment('ALL', this)">All Payments</div>
+          <div class="cat-pill" id="p2pPay-bKash" onclick="setP2PPayment('bKash', this)">bKash</div>
+          <div class="cat-pill" id="p2pPay-Nagad" onclick="setP2PPayment('Nagad', this)">Nagad</div>
+          <div class="cat-pill" id="p2pPay-Rocket" onclick="setP2PPayment('Rocket', this)">Rocket</div>
+          <div class="cat-pill" id="p2pPay-Bank" onclick="setP2PPayment('Bank', this)">Bank</div>
+          <div class="cat-pill" id="p2pPay-Upay" onclick="setP2PPayment('Upay', this)">Upay</div>
+        </div>
+
+        <div class="p2p-summary-strip" id="p2pSummaryStrip">
+          <div style="display:flex;align-items:center;gap:6px;" id="p2pActiveAssetLogoBadge"></div>
+          <span id="p2pSellerCountLabel"><strong>10</strong> Verified Merchants Online</span>
+        </div>
+
+        <div id="p2pOffersList"></div>
       </div>
     </div>
 
@@ -1344,11 +1552,12 @@
         <svg class="search-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input type="text" class="search-inp" id="marketSearchInp" placeholder="Search Samsung, Google, ChatGPT, Gemini, BTC..." oninput="renderAll()">
+        <input type="text" class="search-inp" id="marketSearchInp" placeholder="Search TRC20, Samsung, Google, ChatGPT, Gemini, BTC..." oninput="renderAll()">
       </div>
 
       <div class="cat-filter-row">
         <div class="cat-pill active" id="cat-all" onclick="setMarketFilter('all', this)">All Markets</div>
+        <div class="cat-pill" id="cat-trc20" onclick="setMarketFilter('trc20', this)"><span class="pill-logo" style="background:#26A17B;color:#fff;">₮</span>TRC20</div>
         <div class="cat-pill" id="cat-stocks" onclick="setMarketFilter('stocks', this)">Companies & Stocks</div>
         <div class="cat-pill" id="cat-ai" onclick="setMarketFilter('ai', this)">AI & Tech</div>
         <div class="cat-pill" id="cat-gainers" onclick="setMarketFilter('gainers', this)">Top Gainers</div>
@@ -1387,7 +1596,7 @@
       </div>
 
       <div class="w-amt-box">
-        <span class="w-sym" id="wCurrSym">$</span>
+        <span class="w-sym" id="wCurrSym">৳</span>
         <span class="w-num" id="wDisplayNum">0</span>
         <span class="w-caret"></span>
       </div>
@@ -1458,6 +1667,33 @@
         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
       </svg>
       <span>History</span>
+    </div>
+  </div>
+
+  <!-- P2P ORDER EXECUTION MODAL -->
+  <div class="modal-scrim" id="p2pOrderModal">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; gap:9px; margin-bottom:11px;">
+        <div id="p2pModalAssetLogo"></div>
+        <h3 id="p2pModalTitle" style="margin-bottom:0;">P2P Buy USDT</h3>
+      </div>
+      <div class="receipt-row"><span>Verified Merchant</span><strong id="p2pModalMerchant">Dhaka_Pay_Pro</strong></div>
+      <div class="receipt-row"><span>Completion / Release</span><strong id="p2pModalMeta" style="color:var(--green);">99.4% • ~2m</strong></div>
+      <div class="receipt-row"><span>Unit Price</span><strong id="p2pModalPrice">৳124.80</strong></div>
+      <div class="receipt-row"><span>Payment Method</span><strong id="p2pModalPay">bKash</strong></div>
+
+      <label class="m-lbl" style="margin-top:10px;" id="p2pModalAmtLabel">Enter Amount (USD)</label>
+      <input type="number" step="0.01" class="m-inp" id="p2pOrderAmtInp" placeholder="100.00" oninput="updateP2PEstimate()">
+
+      <div class="est-qty-line">
+        <span id="p2pModalEstLbl">You Receive</span>
+        <strong id="p2pModalEstVal">0.00 USDT</strong>
+      </div>
+
+      <div class="m-btns">
+        <button type="button" class="m-b m-c" onclick="closeP2POrderModal()">Cancel</button>
+        <button type="button" class="m-b m-buy" id="p2pModalConfirmBtn" onclick="confirmP2POrder()">Place P2P Order</button>
+      </div>
     </div>
   </div>
 
@@ -1627,13 +1863,13 @@
       <label class="m-lbl">Asset</label>
       <select class="m-inp" id="sendAssetSel"></select>
       <label class="m-lbl">Recipient Wallet Address</label>
-      <input type="text" class="m-inp" id="sendAddrInp" placeholder="0x... or bc1q...">
+      <input type="text" class="m-inp" id="sendAddrInp" placeholder="T... (TRC20), 0x... or bc1q...">
       <label class="m-lbl">Amount (USD)</label>
       <input type="number" step="0.01" class="m-inp" id="sendAmtInp" placeholder="250.00">
       <label class="m-lbl">Network & Gas Fee</label>
       <select class="m-inp" id="sendSpeedSel">
-        <option value="BEP20 Priority (~$0.14)">BNB Smart Chain BEP20 (~$0.14)</option>
         <option value="TRC20 Fast (~$1.00)">TRON TRC20 (~$1.00)</option>
+        <option value="BEP20 Priority (~$0.14)">BNB Smart Chain BEP20 (~$0.14)</option>
         <option value="SOL Instant (~$0.01)">Solana SOL (~$0.01)</option>
       </select>
       <div class="m-btns">
@@ -1648,8 +1884,8 @@
     <div class="modal-card" style="text-align:center;">
       <h3>Deposit Address</h3>
       <select class="m-inp" id="recvNetSel" onchange="updateReceiveAddress()" style="text-align:center; font-weight:700;">
-        <option value="BEP20">BNB Smart Chain (BEP20)</option>
         <option value="TRC20">TRON (TRC20)</option>
+        <option value="BEP20">BNB Smart Chain (BEP20)</option>
         <option value="BTC">Bitcoin (BTC)</option>
         <option value="SOL">Solana (SOL)</option>
         <option value="TON">Toncoin (TON)</option>
@@ -1659,7 +1895,7 @@
           <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-26h2v4h-2V2zm4 2h2v4h-2V4zm-4 6h4v2h-4v-2zM2 14h4v2H2v-2zm6 0h2v4H8v-4zm4 2h4v2h-4v-2zm6-2h2v6h-2v-6zm4 2h4v2h-4v-2zm6-2h4v4h-4v-4zM14 22h2v4h-2v-4zm4 2h4v2h-4v-2zm6-2h2v6h-2v-6zm4 2h6v2h-6v-2zm-14 6h4v4h-4v-4zm6 2h4v2h-4v-2zm6-2h2v4h-2v-4zm4 2h4v2h-4v-2z"/>
         </svg>
       </div>
-      <div class="addr-pill" id="recvAddrText">0x8F49e2C91B40D8E3bA91F6C427810E4B9A21C58E</div>
+      <div class="addr-pill" id="recvAddrText">TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE</div>
       <div class="m-btns">
         <button type="button" class="m-b m-c" onclick="closeReceiveModal()">Close</button>
         <button type="button" class="m-b m-s" onclick="copyReceiveAddr()">Copy Address</button>
@@ -1782,7 +2018,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "emon_binance_full_logos_v29";
+  const STORAGE_KEY = "emon_binance_trc20_p2p_v35";
   const BDT_RATE = 120.0;
 
   let walletBalances = {
@@ -1795,7 +2031,7 @@
   let walletAccountMode = "Spot";
   let balanceLocked = true;
   let hideBalances = false;
-  let currencyMode = "USD";
+  let currencyMode = "BDT";
   let rateBoostPct = 10;
   let activeCardIdx = 0;
   let currentTradeMode = "buy";
@@ -1807,6 +2043,10 @@
   let activeTimeframe = "15m";
   let walletCategory = "all";
   let marketCategory = "all";
+  let p2pSide = "buy";
+  let p2pAsset = "USDT";
+  let p2pPayment = "ALL";
+  let selectedP2POffer = null;
   let wsInstance = null;
   let cameraStream = null;
   let candleSeries = [];
@@ -1816,7 +2056,7 @@
 
   let profileData = {
     name: "EMON HOSSEN",
-    sub: "Verified Account",
+    sub: "Verified Account • TRC20 Ready",
     avatarUrl: ""
   };
 
@@ -1825,64 +2065,83 @@
     { bal: 2490.00, num: "•••• •••• •••• 8921", tag: "BLACK WORLD ELITE" }
   ];
 
-  // Universal Logo Renderer: Every single coin, stock, and AI asset gets a distinct high-contrast badge
-  function getAssetLogoHtml(sym, fallbackIcon, color) {
+  /* Expanded Realistic P2P Merchant List (10 Verified Sellers) */
+  const P2P_OFFERS = [
+    { id: 1, merchant: "Dhaka_Pay_Pro", orders: "3,480", rate: "99.6%", avgTime: "1.8m", bdtPrice: 124.65, minUsd: 15, maxUsd: 6000, avail: 18500, pays: ["bKash", "Nagad"], netTag: "TRC20 / Instant" },
+    { id: 2, merchant: "Emon_Escrow_BD", orders: "2,915", rate: "99.4%", avgTime: "2.0m", bdtPrice: 124.90, minUsd: 25, maxUsd: 10000, avail: 34200, pays: ["bKash", "Rocket", "Bank"], netTag: "TRC20 / Instant" },
+    { id: 3, merchant: "FastUSDT_Merchant", orders: "5,120", rate: "99.8%", avgTime: "1.5m", bdtPrice: 125.15, minUsd: 50, maxUsd: 20000, avail: 62400, pays: ["Bank", "Nagad", "bKash"], netTag: "TRC20 / Verified" },
+    { id: 4, merchant: "Chittagong_Vault", orders: "1,740", rate: "99.1%", avgTime: "2.4m", bdtPrice: 125.35, minUsd: 20, maxUsd: 7500, avail: 15600, pays: ["bKash", "Bank"], netTag: "TRC20 / Instant" },
+    { id: 5, merchant: "Sylhet_Trade_Hub", orders: "1,290", rate: "98.9%", avgTime: "2.8m", bdtPrice: 125.55, minUsd: 15, maxUsd: 4000, avail: 9400, pays: ["Nagad", "Rocket", "Upay"], netTag: "TRC20 / Fast" },
+    { id: 6, merchant: "Padma_P2P_Desk", orders: "2,180", rate: "99.3%", avgTime: "2.1m", bdtPrice: 125.75, minUsd: 30, maxUsd: 9000, avail: 21300, pays: ["bKash", "Nagad", "Bank"], netTag: "TRC20 / Instant" },
+    { id: 7, merchant: "Rajshahi_Crypto_BD", orders: "965", rate: "98.7%", avgTime: "3.0m", bdtPrice: 125.95, minUsd: 10, maxUsd: 3500, avail: 7850, pays: ["Rocket", "Upay"], netTag: "TRC20 / Instant" },
+    { id: 8, merchant: "Khulna_Escrow_Pro", orders: "1,610", rate: "99.2%", avgTime: "2.2m", bdtPrice: 126.15, minUsd: 40, maxUsd: 12000, avail: 27900, pays: ["Bank", "bKash"], netTag: "TRC20 / Verified" },
+    { id: 9, merchant: "Uttara_Liquidity", orders: "4,350", rate: "99.7%", avgTime: "1.6m", bdtPrice: 126.40, minUsd: 100, maxUsd: 25000, avail: 75000, pays: ["Bank", "Nagad", "bKash", "Rocket"], netTag: "TRC20 / Bulk" },
+    { id: 10, merchant: "Apex_BD_Merchant", orders: "2,640", rate: "99.5%", avgTime: "1.9m", bdtPrice: 126.65, minUsd: 25, maxUsd: 8500, avail: 19200, pays: ["bKash", "Upay", "Bank"], netTag: "TRC20 / Instant" }
+  ];
+
+  function getAssetLogoHtml(sym, fallbackIcon, color, sizePx = 38) {
     const clean = (sym || "").toUpperCase();
+    const s = Number(sizePx) || 38;
+    const svgSize = Math.max(13, Math.round(s * 0.52));
+    const fontSizeMain = s <= 24 ? "10px" : "12.5px";
+    const styleDim = `width:${s}px;height:${s}px;font-size:${fontSizeMain};`;
+
     const logos = {
-      USDT: `<div class="coin-av" style="background:#26A17B;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 6.5H19V9.2H13.5V11.2C17.2 11.4 19.8 12.1 19.8 13C19.8 13.9 17.2 14.6 13.5 14.8V19.5H10.5V14.8C6.8 14.6 4.2 13.9 4.2 13C4.2 12.1 6.8 11.4 10.5 11.2V9.2H5V6.5Z" fill="#FFFFFF"/></svg></div>`,
-      USDC: `<div class="coin-av" style="background:#2775CA;"><span style="font-size:16px;font-weight:900;color:#FFF;">$</span></div>`,
-      BTC: `<div class="coin-av" style="background:#F7931A;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13.5 4V6.2M10.5 4V6.2M13.5 17.8V20M10.5 17.8V20M8.5 7.5H13.2C14.8 7.5 16 8.4 16 9.8C16 10.9 15.2 11.7 14 12C15.5 12.3 16.5 13.2 16.5 14.6C16.5 16.1 15.1 17 13.3 17H8.5V7.5ZM10.8 11.1H12.9C13.7 11.1 14.2 10.6 14.2 9.9C14.2 9.2 13.7 8.8 12.9 8.8H10.8V11.1ZM10.8 15.7H13.2C14.1 15.7 14.6 15.2 14.6 14.4C14.6 13.6 14.1 13.1 13.2 13.1H10.8V15.7Z" fill="#FFFFFF"/></svg></div>`,
-      BNB: `<div class="coin-av" style="background:#F0B90B;color:#0B0E11;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3.5L15.5 7L12 10.5L8.5 7L12 3.5ZM17.5 9L21 12.5L17.5 16L14 12.5L17.5 9ZM6.5 9L10 12.5L6.5 16L3 12.5L6.5 9ZM12 14.5L15.5 18L12 21.5L8.5 18L12 14.5ZM12 10.8L13.7 12.5L12 14.2L10.3 12.5L12 10.8Z" fill="#0B0E11"/></svg></div>`,
-      ETH: `<div class="coin-av" style="background:#627EEA;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><polygon points="12,3 6,12.2 12,15.7 18,12.2" fill="#FFFFFF"/><polygon points="6,13.6 12,21 18,13.6 12,17.1" fill="rgba(255,255,255,0.78)"/></svg></div>`,
-      SOL: `<div class="coin-av" style="background:linear-gradient(135deg,#9945FF,#14F195);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 7.5H18.5L16.5 9.8H4L6 7.5ZM7.5 11.2H20L18 13.5H5.5L7.5 11.2ZM6 14.8H18.5L16.5 17.1H4L6 14.8Z" fill="#FFFFFF"/></svg></div>`,
-      XRP: `<div class="coin-av" style="background:#00A5E0;"><span style="font-size:10px;font-weight:900;color:#FFF;">XRP</span></div>`,
-      TON: `<div class="coin-av" style="background:#0098EA;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19.5L4.5 8.5C4 7.7 4.6 6.5 5.6 6.5H18.4C19.4 6.5 20 7.7 19.5 8.5L12 19.5Z" stroke="#FFFFFF" stroke-width="2.1" fill="none"/><line x1="12" y1="6.5" x2="12" y2="19.5" stroke="#FFFFFF" stroke-width="2"/></svg></div>`,
-      SUI: `<div class="coin-av" style="background:#4DA2FF;"><span style="font-size:10.5px;font-weight:900;color:#FFF;">SUI</span></div>`,
-      PEPE: `<div class="coin-av" style="background:#3D9970;"><span style="font-size:17px;">🐸</span></div>`,
-      DOGE: `<div class="coin-av" style="background:#C2A633;"><span style="font-size:15px;font-weight:900;color:#FFF;">Ð</span></div>`,
-      SHIB: `<div class="coin-av" style="background:#FFA409;"><span style="font-size:17px;">🐕</span></div>`,
-      BONK: `<div class="coin-av" style="background:#F59E0B;"><span style="font-size:16px;">🦴</span></div>`,
-      FLOKI: `<div class="coin-av" style="background:#EAB308;"><span style="font-size:15px;">⚔</span></div>`,
-      SMSN: `<div class="coin-av" style="background:linear-gradient(135deg,#1428A0,#0A155A);"><span style="font-size:7.6px;font-weight:900;letter-spacing:0.2px;color:#FFFFFF;">SAMSUNG</span></div>`,
-      GOOGL: `<div class="coin-av" style="background:#1F242D;"><svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg></div>`,
-      CHATGPT: `<div class="coin-av" style="background:#10A37F;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2a4.5 4.5 0 0 1 4.5 4.5V9M19.5 6.3a4.5 4.5 0 0 1-2.2 6l-2.2 1.3M19.5 17.7a4.5 4.5 0 0 1-6.2 1.6l-2.2-1.3M12 22a4.5 4.5 0 0 1-4.5-4.5V15M4.5 17.7a4.5 4.5 0 0 1 2.2-6l2.2-1.3M4.5 6.3a4.5 4.5 0 0 1 6.2-1.6l2.2 1.3"/></svg></div>`,
-      GEMINI: `<div class="coin-av" style="background:linear-gradient(135deg,#4E75FF,#B454FF);"><svg width="19" height="19" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg></div>`,
-      TSLA: `<div class="coin-av" style="background:#E31937;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 6.5C9.5 5.2 14.5 5.2 19 6.5L18.2 8.1C14.1 7 9.9 7 5.8 8.1L5 6.5ZM12 8.2L10.4 18.8H12L12.7 12.5L13.4 18.8H15L13.4 8.2H12Z" fill="#FFFFFF"/></svg></div>`,
-      KO: `<div class="coin-av" style="background:#F40009;"><span style="font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:12px;color:#FFF;">Coke</span></div>`,
-      AAPL: `<div class="coin-av" style="background:#262D38;"><span style="font-size:16px;color:#FFFFFF;"></span></div>`,
-      NVDA: `<div class="coin-av" style="background:#76B900;"><span style="font-weight:900;font-size:9px;letter-spacing:-0.4px;color:#0B0E11;">NVDA</span></div>`,
-      MSFT: `<div class="coin-av" style="background:#1A202C;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;width:16px;height:16px;"><span style="background:#F25022;"></span><span style="background:#7FBA00;"></span><span style="background:#00A4EF;"></span><span style="background:#FFB900;"></span></div></div>`,
-      META: `<div class="coin-av" style="background:#0668E1;"><span style="font-weight:900;font-size:9.2px;color:#FFF;">META</span></div>`,
-      AMZN: `<div class="coin-av" style="background:#232F3E;"><span style="font-weight:900;font-size:10px;color:#FF9900;">a↷</span></div>`,
-      NFLX: `<div class="coin-av" style="background:#141414;"><span style="font-weight:900;font-size:14px;color:#E50914;">N</span></div>`,
-      SPOT: `<div class="coin-av" style="background:#1DB954;"><span style="font-size:15px;font-weight:900;color:#FFF;">♪</span></div>`,
-      UBER: `<div class="coin-av" style="background:#111827;"><span style="font-size:9px;font-weight:900;color:#FFF;">UBER</span></div>`,
-      ABNB: `<div class="coin-av" style="background:#FF5A5F;"><span style="font-size:11px;font-weight:900;color:#FFF;">A</span></div>`,
-      PYPL: `<div class="coin-av" style="background:#003087;"><span style="font-size:12px;font-style:italic;font-weight:900;color:#FFF;">P</span></div>`,
-      V: `<div class="coin-av" style="background:#1A1F71;"><span style="font-size:13px;font-style:italic;font-weight:900;color:#FFF;">VISA</span></div>`,
-      MA: `<div class="coin-av" style="background:#1B1F2A;"><div style="display:flex;"><span style="width:12px;height:12px;border-radius:50%;background:#EB001B;"></span><span style="width:12px;height:12px;border-radius:50%;background:#F79E1B;margin-left:-5px;"></span></div></div>`,
-      SONY: `<div class="coin-av" style="background:#111827;"><span style="font-size:8.5px;font-weight:900;color:#FFF;">SONY</span></div>`,
-      SBUX: `<div class="coin-av" style="background:#00704A;"><span style="font-size:15px;color:#FFF;">★</span></div>`,
-      NKE: `<div class="coin-av" style="background:#111827;"><span style="font-size:14px;font-weight:900;color:#FFF;">✓</span></div>`,
-      MCD: `<div class="coin-av" style="background:#FFC72C;"><span style="font-size:14px;font-weight:900;color:#DA291C;">M</span></div>`,
-      WMT: `<div class="coin-av" style="background:#0053E2;"><span style="font-size:14px;font-weight:900;color:#FFC220;">✳</span></div>`,
-      DIS: `<div class="coin-av" style="background:#113CCF;"><span style="font-size:9px;font-weight:900;color:#FFF;">DIS</span></div>`
+      USDT: `<div class="coin-av" style="${styleDim}background:#26A17B;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M5 6.5H19V9.2H13.5V11.2C17.2 11.4 19.8 12.1 19.8 13C19.8 13.9 17.2 14.6 13.5 14.8V19.5H10.5V14.8C6.8 14.6 4.2 13.9 4.2 13C4.2 12.1 6.8 11.4 10.5 11.2V9.2H5V6.5Z" fill="#FFFFFF"/></svg></div>`,
+      TRC20: `<div class="coin-av" style="${styleDim}background:linear-gradient(135deg,#26A17B,#0E7490);"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M5 6.5H19V9.2H13.5V11.2C17.2 11.4 19.8 12.1 19.8 13C19.8 13.9 17.2 14.6 13.5 14.8V19.5H10.5V14.8C6.8 14.6 4.2 13.9 4.2 13C4.2 12.1 6.8 11.4 10.5 11.2V9.2H5V6.5Z" fill="#FFFFFF"/></svg></div>`,
+      USDC: `<div class="coin-av" style="${styleDim}background:#2775CA;"><span style="font-size:${Math.max(11, Math.round(s*0.42))}px;font-weight:900;color:#FFF;">$</span></div>`,
+      BTC: `<div class="coin-av" style="${styleDim}background:#F7931A;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M13.5 4V6.2M10.5 4V6.2M13.5 17.8V20M10.5 17.8V20M8.5 7.5H13.2C14.8 7.5 16 8.4 16 9.8C16 10.9 15.2 11.7 14 12C15.5 12.3 16.5 13.2 16.5 14.6C16.5 16.1 15.1 17 13.3 17H8.5V7.5ZM10.8 11.1H12.9C13.7 11.1 14.2 10.6 14.2 9.9C14.2 9.2 13.7 8.8 12.9 8.8H10.8V11.1ZM10.8 15.7H13.2C14.1 15.7 14.6 15.2 14.6 14.4C14.6 13.6 14.1 13.1 13.2 13.1H10.8V15.7Z" fill="#FFFFFF"/></svg></div>`,
+      BNB: `<div class="coin-av" style="${styleDim}background:#F0B90B;color:#0B0E11;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M12 3.5L15.5 7L12 10.5L8.5 7L12 3.5ZM17.5 9L21 12.5L17.5 16L14 12.5L17.5 9ZM6.5 9L10 12.5L6.5 16L3 12.5L6.5 9ZM12 14.5L15.5 18L12 21.5L8.5 18L12 14.5ZM12 10.8L13.7 12.5L12 14.2L10.3 12.5L12 10.8Z" fill="#0B0E11"/></svg></div>`,
+      ETH: `<div class="coin-av" style="${styleDim}background:#627EEA;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><polygon points="12,3 6,12.2 12,15.7 18,12.2" fill="#FFFFFF"/><polygon points="6,13.6 12,21 18,13.6 12,17.1" fill="rgba(255,255,255,0.78)"/></svg></div>`,
+      TRX: `<div class="coin-av" style="${styleDim}background:linear-gradient(135deg,#EF0027,#B91C1C);"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><polygon points="4,5 20,7.5 13.5,20" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><line x1="4" y1="5" x2="12.5" y2="11.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="20" y1="7.5" x2="12.5" y2="11.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="12.5" y1="11.5" x2="13.5" y2="20" stroke="#FFFFFF" stroke-width="1.8"/></svg></div>`,
+      SOL: `<div class="coin-av" style="${styleDim}background:linear-gradient(135deg,#9945FF,#14F195);"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M6 7.5H18.5L16.5 9.8H4L6 7.5ZM7.5 11.2H20L18 13.5H5.5L7.5 11.2ZM6 14.8H18.5L16.5 17.1H4L6 14.8Z" fill="#FFFFFF"/></svg></div>`,
+      XRP: `<div class="coin-av" style="${styleDim}background:#00A5E0;"><span style="font-size:${Math.max(8, Math.round(s*0.26))}px;font-weight:900;color:#FFF;">XRP</span></div>`,
+      TON: `<div class="coin-av" style="${styleDim}background:#0098EA;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M12 19.5L4.5 8.5C4 7.7 4.6 6.5 5.6 6.5H18.4C19.4 6.5 20 7.7 19.5 8.5L12 19.5Z" stroke="#FFFFFF" stroke-width="2.1" fill="none"/><line x1="12" y1="6.5" x2="12" y2="19.5" stroke="#FFFFFF" stroke-width="2"/></svg></div>`,
+      SUI: `<div class="coin-av" style="${styleDim}background:#4DA2FF;"><span style="font-size:${Math.max(8.5, Math.round(s*0.28))}px;font-weight:900;color:#FFF;">SUI</span></div>`,
+      PEPE: `<div class="coin-av" style="${styleDim}background:#3D9970;"><span style="font-size:${Math.max(12, Math.round(s*0.44))}px;">🐸</span></div>`,
+      DOGE: `<div class="coin-av" style="${styleDim}background:#C2A633;"><span style="font-size:${Math.max(11, Math.round(s*0.4))}px;font-weight:900;color:#FFF;">Ð</span></div>`,
+      SHIB: `<div class="coin-av" style="${styleDim}background:#FFA409;"><span style="font-size:${Math.max(12, Math.round(s*0.44))}px;">🐕</span></div>`,
+      BONK: `<div class="coin-av" style="${styleDim}background:#F59E0B;"><span style="font-size:${Math.max(12, Math.round(s*0.42))}px;">🦴</span></div>`,
+      FLOKI: `<div class="coin-av" style="${styleDim}background:#EAB308;"><span style="font-size:${Math.max(11, Math.round(s*0.4))}px;">⚔</span></div>`,
+      SMSN: `<div class="coin-av" style="${styleDim}background:linear-gradient(135deg,#1428A0,#0A155A);"><span style="font-size:${Math.max(7, Math.round(s*0.2))}px;font-weight:900;letter-spacing:0.2px;color:#FFFFFF;">SMSN</span></div>`,
+      GOOGL: `<div class="coin-av" style="${styleDim}background:#1F242D;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg></div>`,
+      CHATGPT: `<div class="coin-av" style="${styleDim}background:#10A37F;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2a4.5 4.5 0 0 1 4.5 4.5V9M19.5 6.3a4.5 4.5 0 0 1-2.2 6l-2.2 1.3M19.5 17.7a4.5 4.5 0 0 1-6.2 1.6l-2.2-1.3M12 22a4.5 4.5 0 0 1-4.5-4.5V15M4.5 17.7a4.5 4.5 0 0 1 2.2-6l2.2-1.3M4.5 6.3a4.5 4.5 0 0 1 6.2-1.6l2.2 1.3"/></svg></div>`,
+      GEMINI: `<div class="coin-av" style="${styleDim}background:linear-gradient(135deg,#4E75FF,#B454FF);"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/></svg></div>`,
+      TSLA: `<div class="coin-av" style="${styleDim}background:#E31937;"><svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none"><path d="M5 6.5C9.5 5.2 14.5 5.2 19 6.5L18.2 8.1C14.1 7 9.9 7 5.8 8.1L5 6.5ZM12 8.2L10.4 18.8H12L12.7 12.5L13.4 18.8H15L13.4 8.2H12Z" fill="#FFFFFF"/></svg></div>`,
+      KO: `<div class="coin-av" style="${styleDim}background:#F40009;"><span style="font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:${Math.max(8, Math.round(s*0.26))}px;color:#FFF;">KO</span></div>`,
+      AAPL: `<div class="coin-av" style="${styleDim}background:#262D38;"><span style="font-size:${Math.max(11, Math.round(s*0.42))}px;color:#FFFFFF;"></span></div>`,
+      NVDA: `<div class="coin-av" style="${styleDim}background:#76B900;"><span style="font-weight:900;font-size:${Math.max(7.5, Math.round(s*0.23))}px;letter-spacing:-0.4px;color:#0B0E11;">NVDA</span></div>`,
+      MSFT: `<div class="coin-av" style="${styleDim}background:#1A202C;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;width:${Math.max(11, Math.round(s*0.42))}px;height:${Math.max(11, Math.round(s*0.42))}px;"><span style="background:#F25022;"></span><span style="background:#7FBA00;"></span><span style="background:#00A4EF;"></span><span style="background:#FFB900;"></span></div></div>`,
+      META: `<div class="coin-av" style="${styleDim}background:#0668E1;"><span style="font-weight:900;font-size:${Math.max(7.5, Math.round(s*0.24))}px;color:#FFF;">META</span></div>`,
+      AMZN: `<div class="coin-av" style="${styleDim}background:#232F3E;"><span style="font-weight:900;font-size:${Math.max(8, Math.round(s*0.26))}px;color:#FF9900;">a↷</span></div>`,
+      NFLX: `<div class="coin-av" style="${styleDim}background:#141414;"><span style="font-weight:900;font-size:${Math.max(11, Math.round(s*0.38))}px;color:#E50914;">N</span></div>`,
+      SPOT: `<div class="coin-av" style="${styleDim}background:#1DB954;"><span style="font-size:${Math.max(11, Math.round(s*0.4))}px;font-weight:900;color:#FFF;">♪</span></div>`,
+      UBER: `<div class="coin-av" style="${styleDim}background:#111827;"><span style="font-size:${Math.max(7.5, Math.round(s*0.23))}px;font-weight:900;color:#FFF;">UBER</span></div>`,
+      ABNB: `<div class="coin-av" style="${styleDim}background:#FF5A5F;"><span style="font-size:${Math.max(9, Math.round(s*0.3))}px;font-weight:900;color:#FFF;">A</span></div>`,
+      PYPL: `<div class="coin-av" style="${styleDim}background:#003087;"><span style="font-size:${Math.max(9.5, Math.round(s*0.32))}px;font-style:italic;font-weight:900;color:#FFF;">P</span></div>`,
+      V: `<div class="coin-av" style="${styleDim}background:#1A1F71;"><span style="font-size:${Math.max(8.5, Math.round(s*0.28))}px;font-style:italic;font-weight:900;color:#FFF;">VISA</span></div>`,
+      MA: `<div class="coin-av" style="${styleDim}background:#1B1F2A;"><div style="display:flex;"><span style="width:${Math.max(8, Math.round(s*0.32))}px;height:${Math.max(8, Math.round(s*0.32))}px;border-radius:50%;background:#EB001B;"></span><span style="width:${Math.max(8, Math.round(s*0.32))}px;height:${Math.max(8, Math.round(s*0.32))}px;border-radius:50%;background:#F79E1B;margin-left:-4px;"></span></div></div>`,
+      SONY: `<div class="coin-av" style="${styleDim}background:#111827;"><span style="font-size:${Math.max(7.5, Math.round(s*0.22))}px;font-weight:900;color:#FFF;">SONY</span></div>`,
+      SBUX: `<div class="coin-av" style="${styleDim}background:#00704A;"><span style="font-size:${Math.max(11, Math.round(s*0.4))}px;color:#FFF;">★</span></div>`,
+      NKE: `<div class="coin-av" style="${styleDim}background:#111827;"><span style="font-size:${Math.max(10.5, Math.round(s*0.38))}px;font-weight:900;color:#FFF;">✓</span></div>`,
+      MCD: `<div class="coin-av" style="${styleDim}background:#FFC72C;"><span style="font-size:${Math.max(10.5, Math.round(s*0.38))}px;font-weight:900;color:#DA291C;">M</span></div>`,
+      WMT: `<div class="coin-av" style="${styleDim}background:#0053E2;"><span style="font-size:${Math.max(10.5, Math.round(s*0.38))}px;font-weight:900;color:#FFC220;">✳</span></div>`,
+      DIS: `<div class="coin-av" style="${styleDim}background:#113CCF;"><span style="font-size:${Math.max(7.5, Math.round(s*0.24))}px;font-weight:900;color:#FFF;">DIS</span></div>`
     };
     if (logos[clean]) return logos[clean];
 
-    // Unique deterministic gradient & glyph for every remaining symbol
     let hash = 0;
     for (let i = 0; i < clean.length; i++) hash = clean.charCodeAt(i) + ((hash << 5) - hash);
     const hue1 = Math.abs(hash) % 360;
     const hue2 = (hue1 + 42) % 360;
     const glyph = fallbackIcon && fallbackIcon.length <= 2 ? fallbackIcon : clean.slice(0, 3);
-    const fSize = glyph.length >= 4 ? "8.5px" : (glyph.length === 3 ? "10px" : "13px");
+    const fSize = glyph.length >= 4 ? Math.max(7.5, Math.round(s * 0.22)) + "px" : (glyph.length === 3 ? Math.max(8.5, Math.round(s * 0.26)) + "px" : Math.max(10, Math.round(s * 0.34)) + "px");
 
-    return `<div class="coin-av" style="background:linear-gradient(135deg,hsl(${hue1},76%,44%),hsl(${hue2},78%,34%));font-size:${fSize};font-weight:900;letter-spacing:-0.3px;">${glyph}</div>`;
+    return `<div class="coin-av" style="${styleDim}background:linear-gradient(135deg,hsl(${hue1},76%,44%),hsl(${hue2},78%,34%));font-size:${fSize};font-weight:900;letter-spacing:-0.3px;">${glyph}</div>`;
   }
 
-  // 100 Real Coins, AI Platforms & Companies
   const REAL_ASSETS_CATALOG = [
+    ["Tether TRC20", "TRC20", "₮", "#26A17B", 1.00, 0.04, "trc20"],
     ["Bitcoin", "BTC", "₿", "#F7931A", 94250.00, 3.42, "layer1"],
     ["Ethereum", "ETH", "Ξ", "#627EEA", 3480.50, 2.15, "layer1"],
     ["Samsung Electronics", "SMSN", "S", "#1428A0", 58.40, 3.18, "stocks"],
@@ -1905,7 +2164,7 @@
     ["Pepe", "PEPE", "🐸", "#3D9970", 0.000021, -0.47, "meme"],
     ["Render", "RENDER", "Ⓡ", "#E11D48", 8.50, 2.58, "ai"],
     ["Injective", "INJ", "⚡", "#00F2FE", 26.00, 4.50, "ai"],
-    ["Tether", "USDT", "₮", "#26A17B", 1.00, 0.02, "stable"],
+    ["Tether", "USDT", "₮", "#26A17B", 1.00, 0.02, "trc20"],
     ["USD Coin", "USDC", "$", "#2775CA", 1.00, 0.01, "stable"],
     ["Dogecoin", "DOGE", "Ð", "#C2A633", 0.37, -1.15, "meme"],
     ["Cardano", "ADA", "A", "#0033AD", 0.80, 2.40, "layer1"],
@@ -1963,7 +2222,7 @@
     ["Fetch.ai", "FET", "🤖", "#1D4ED8", 1.68, 3.65, "ai"],
     ["Near Protocol", "NEAR", "N", "#00EC97", 6.42, 3.12, "layer1"],
     ["Cosmos", "ATOM", "⚛", "#2E3148", 8.95, 2.05, "layer1"],
-    ["TRON", "TRX", "T", "#EF0027", 0.24, 1.85, "layer1"],
+    ["TRON", "TRX", "T", "#EF0027", 0.24, 1.85, "trc20"],
     ["Uniswap", "UNI", "🦄", "#FF007A", 11.40, 2.90, "layer1"],
     ["Filecoin", "FIL", "F", "#0090FF", 5.85, 1.44, "layer1"],
     ["Stellar", "XLM", "✦", "#14B6E7", 0.42, 3.15, "layer1"],
@@ -1988,7 +2247,8 @@
   let walletCoins = REAL_ASSETS_CATALOG.map((item) => {
     const [name, sym, icon, color, unitPx, chgNum, cat] = item;
     let qtyNum = 10;
-    if (sym === "USDT") qtyNum = 8450;
+    if (sym === "TRC20") qtyNum = 6250;
+    else if (sym === "USDT") qtyNum = 8450;
     else if (sym === "BTC") qtyNum = 0.057;
     else if (sym === "ETH") qtyNum = 0.682;
     else if (sym === "TSLA") qtyNum = 13.20;
@@ -2007,7 +2267,7 @@
     const fmtQty = qtyNum >= 100000 ? Math.round(qtyNum).toLocaleString() : (qtyNum < 1 ? qtyNum.toFixed(3) : qtyNum.toFixed(2));
     return {
       name,
-      net: cat === "stocks" ? "NYSE" : (cat === "ai" ? "AI" : (sym === "SOL" || cat === "meme" ? "SOL" : "BSC")),
+      net: cat === "trc20" ? "TRC20" : (cat === "stocks" ? "NYSE" : (cat === "ai" ? "AI" : (sym === "SOL" || cat === "meme" ? "SOL" : "BSC"))),
       sym,
       icon,
       color,
@@ -2024,7 +2284,7 @@
     const [name, sym, icon, color, price, chgNum, cat] = item;
     return {
       symbol: sym + "USDT",
-      pair: sym + "/USDT",
+      pair: sym + (sym === "TRC20" ? "/TRON" : "/USDT"),
       name,
       icon,
       color,
@@ -2037,9 +2297,9 @@
   });
 
   let logs = [
+    { title: "P2P Buy 500 USDT", sub: "TRC20 Funding • bKash", time: "Today, 10:42 PM", amt: "+$500.00", st: "Completed", pos: true, hash: "0x91e4a29c...7c10a" },
     { title: "Buy SMSN (Samsung)", sub: "Global Equity • Spot Market", time: "Today, 10:15 PM", amt: "+$2,628.00", st: "Filled", pos: true, hash: "0x81b4a29c...5e12d" },
-    { title: "Buy CHATGPT (OpenAI)", sub: "AI Index • Spot Market", time: "Today, 09:45 PM", amt: "+$3,296.00", st: "Filled", pos: true, hash: "0x49f1c83a...2b90e" },
-    { title: "Buy GOOGL (Google)", sub: "NASDAQ • Spot Market", time: "Today, 08:20 PM", amt: "+$2,879.25", st: "Filled", pos: true, hash: "0x72d1c90e...3a88b" }
+    { title: "Buy CHATGPT (OpenAI)", sub: "AI Index • Spot Market", time: "Today, 09:45 PM", amt: "+$3,296.00", st: "Filled", pos: true, hash: "0x49f1c83a...2b90e" }
   ];
 
   function getNowStamp() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " • Today"; }
@@ -2089,6 +2349,203 @@
     } catch (_) {}
   }
 
+  /* P2P Functions */
+  function openP2PQuick() {
+    openPage("chart");
+    const p2pPill = document.getElementById("tmP2P");
+    setExchangeMode("P2P", p2pPill);
+  }
+
+  function setP2PSide(side) {
+    p2pSide = side;
+    document.getElementById("p2pBuyBtn").className = "p2p-side-btn" + (side === "buy" ? " active-buy" : "");
+    document.getElementById("p2pSellBtn").className = "p2p-side-btn" + (side === "sell" ? " active-sell" : "");
+    renderP2PList();
+  }
+
+  function setP2PAsset(asset, el) {
+    p2pAsset = asset;
+    document.querySelectorAll("[id^='p2pAsset-']").forEach(p => p.classList.remove("active"));
+    if (el) el.classList.add("active");
+    renderP2PList();
+  }
+
+  function setP2PPayment(pay, el) {
+    p2pPayment = pay;
+    document.querySelectorAll("[id^='p2pPay-']").forEach(p => p.classList.remove("active"));
+    if (el) el.classList.add("active");
+    renderP2PList();
+  }
+
+  function getP2PAssetUnitUsd(asset) {
+    const found = wsCoins.find(c => c.symbol === asset + "USDT");
+    if (found && found.price) return found.price;
+    const map = { USDT: 1, BTC: 94250, BNB: 642.8, ETH: 3480.5, TRX: 0.24 };
+    return map[asset] || 1;
+  }
+
+  function getP2PUnitBdt(offer) {
+    const usdPx = getP2PAssetUnitUsd(p2pAsset);
+    const spreadFactor = offer.bdtPrice / 125.0;
+    const sideAdj = p2pSide === "sell" ? 0.996 : 1.0;
+    return usdPx * offer.bdtPrice * sideAdj * (p2pAsset === "USDT" ? 1 : (spreadFactor * 0.998 + 0.002));
+  }
+
+  function renderP2PList() {
+    const listEl = document.getElementById("p2pOffersList");
+    if (!listEl) return;
+
+    const badgeEl = document.getElementById("p2pActiveAssetLogoBadge");
+    if (badgeEl) {
+      badgeEl.innerHTML = `${getAssetLogoHtml(p2pAsset, "", "", 22)}<strong style="color:#fff;">${p2pAsset}</strong><span>(${p2pAsset === "USDT" ? "TRC20 / Multi-Chain" : "Spot P2P"})</span>`;
+    }
+
+    const filtered = P2P_OFFERS.filter(o => p2pPayment === "ALL" || o.pays.includes(p2pPayment));
+    const countLabel = document.getElementById("p2pSellerCountLabel");
+    if (countLabel) {
+      countLabel.innerHTML = `<strong>${filtered.length}</strong> Verified Merchants Online`;
+    }
+
+    const usdPx = getP2PAssetUnitUsd(p2pAsset);
+
+    listEl.innerHTML = filtered.map(o => {
+      const unitBdt = getP2PUnitBdt(o);
+      const priceLabel = currencyMode === "BDT"
+        ? `৳${unitBdt.toLocaleString("en-US", { minimumFractionDigits: unitBdt < 10 ? 4 : 2, maximumFractionDigits: unitBdt < 10 ? 4 : 2 })}`
+        : `$${(unitBdt / BDT_RATE).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const availCoin = o.avail / (usdPx || 1);
+      const availFmt = p2pAsset === "USDT" ? availCoin.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : availCoin.toFixed(4);
+      const payTags = o.pays.map(p => `<span class="p2p-pay-tag">${p}</span>`).join("");
+
+      return `
+        <div class="p2p-ad-card">
+          <div class="p2p-ad-head">
+            <div class="p2p-merchant">
+              <div class="p2p-m-av-wrap">
+                <div class="p2p-m-av">${o.merchant[0]}</div>
+                <span class="p2p-online-dot"></span>
+              </div>
+              <span style="overflow:hidden;text-overflow:ellipsis;">${o.merchant}</span>
+              <span class="verified-tick">✔</span>
+            </div>
+            <div class="p2p-stats">${o.orders} orders • ${o.rate}</div>
+          </div>
+          <div class="p2p-price-row">
+            <div class="p2p-price-left">
+              ${getAssetLogoHtml(p2pAsset, "", "", 22)}
+              <div class="p2p-unit-price">${priceLabel} <small>/ ${p2pAsset}</small></div>
+            </div>
+            <div style="font-size:10.5px; color:var(--green); font-weight:700;">${o.netTag} • ~${o.avgTime}</div>
+          </div>
+          <div class="p2p-meta-line">
+            <span>Avail: <strong style="color:#fff;">${availFmt} ${p2pAsset}</strong></span>
+            <span>Limit: <strong style="color:#fff;">${fmtMoney(o.minUsd)} - ${fmtMoney(o.maxUsd)}</strong></span>
+          </div>
+          <div class="p2p-foot-row">
+            <div class="p2p-pay-tags">${payTags}</div>
+            <button type="button" class="p2p-action-btn ${p2pSide}" onclick="openP2POrderModal(${o.id})">
+              ${p2pSide === "buy" ? "Buy " + p2pAsset : "Sell " + p2pAsset}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openP2POrderModal(offerId) {
+    const offer = P2P_OFFERS.find(o => o.id === offerId);
+    if (!offer) return;
+    selectedP2POffer = offer;
+    const unitBdt = getP2PUnitBdt(offer);
+    const payMethod = p2pPayment !== "ALL" ? p2pPayment : offer.pays[0];
+
+    document.getElementById("p2pModalAssetLogo").innerHTML = getAssetLogoHtml(p2pAsset, "", "", 30);
+    document.getElementById("p2pModalTitle").innerText = `${p2pSide === "buy" ? "Buy" : "Sell"} ${p2pAsset} (P2P)`;
+    document.getElementById("p2pModalMerchant").innerText = offer.merchant;
+    document.getElementById("p2pModalMeta").innerText = `${offer.rate} completion • Avg ${offer.avgTime}`;
+    document.getElementById("p2pModalPrice").innerText = `৳${unitBdt.toLocaleString("en-US", { minimumFractionDigits: unitBdt < 10 ? 4 : 2, maximumFractionDigits: unitBdt < 10 ? 4 : 2 })} / ${p2pAsset}`;
+    document.getElementById("p2pModalPay").innerText = payMethod;
+    document.getElementById("p2pOrderAmtInp").value = "";
+
+    const btn = document.getElementById("p2pModalConfirmBtn");
+    btn.innerText = p2pSide === "buy" ? `Confirm Buy ${p2pAsset}` : `Confirm Sell ${p2pAsset}`;
+    btn.className = `m-b ${p2pSide === "buy" ? "m-buy" : "m-sell"}`;
+
+    updateP2PEstimate();
+    document.getElementById("p2pOrderModal").classList.add("show");
+  }
+
+  function closeP2POrderModal() {
+    document.getElementById("p2pOrderModal").classList.remove("show");
+    selectedP2POffer = null;
+  }
+
+  function updateP2PEstimate() {
+    if (!selectedP2POffer) return;
+    const usdAmt = parseFloat(document.getElementById("p2pOrderAmtInp")?.value) || 0;
+    const assetFactor = getP2PAssetUnitUsd(p2pAsset) || 1;
+    const coinQty = usdAmt / assetFactor;
+    const bdtTotal = usdAmt * selectedP2POffer.bdtPrice;
+
+    document.getElementById("p2pModalEstLbl").innerText = p2pSide === "buy" ? `You Receive (${p2pAsset})` : "You Receive (BDT)";
+    document.getElementById("p2pModalEstVal").innerText = p2pSide === "buy"
+      ? `${coinQty.toFixed(p2pAsset === "USDT" ? 2 : 4)} ${p2pAsset}`
+      : `৳${bdtTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function confirmP2POrder() {
+    if (!selectedP2POffer) return;
+    const usdAmt = parseFloat(document.getElementById("p2pOrderAmtInp")?.value) || 0;
+    if (usdAmt <= 0) { showToast("Enter trade amount"); return; }
+
+    const payMethod = p2pPayment !== "ALL" ? p2pPayment : selectedP2POffer.pays[0];
+    const targetCoin = walletCoins.find(c => c.sym === (p2pAsset === "USDT" ? "TRC20" : p2pAsset)) || walletCoins.find(c => c.sym === p2pAsset);
+    const assetFactor = getP2PAssetUnitUsd(p2pAsset) || 1;
+    const deltaQty = usdAmt / assetFactor;
+
+    if (p2pSide === "buy") {
+      walletBalances.Funding = (walletBalances.Funding || 0) + usdAmt;
+      if (targetCoin) {
+        const curQ = parseFloat(String(targetCoin.qty).replace(/,/g, "")) || 0;
+        targetCoin.usd += usdAmt;
+        targetCoin.qty = (curQ + deltaQty).toFixed(p2pAsset === "USDT" ? 2 : 4);
+      }
+      logs.unshift({
+        title: `P2P Buy ${p2pAsset}`,
+        sub: `${selectedP2POffer.merchant} • ${payMethod}`,
+        time: getNowStamp(),
+        amt: `+${fmtMoney(usdAmt)}`,
+        st: "Completed",
+        pos: true,
+        hash: "0x" + Math.random().toString(16).slice(2, 10) + "..." + Math.random().toString(16).slice(2, 6)
+      });
+      showToast(`P2P Bought ${deltaQty.toFixed(p2pAsset === "USDT" ? 2 : 4)} ${p2pAsset}`);
+    } else {
+      walletBalances.Funding = Math.max(0, (walletBalances.Funding || 0) - usdAmt);
+      if (targetCoin) {
+        const curQ = parseFloat(String(targetCoin.qty).replace(/,/g, "")) || 0;
+        targetCoin.usd = Math.max(0, targetCoin.usd - usdAmt);
+        targetCoin.qty = Math.max(0, curQ - deltaQty).toFixed(p2pAsset === "USDT" ? 2 : 4);
+      }
+      logs.unshift({
+        title: `P2P Sell ${p2pAsset}`,
+        sub: `${selectedP2POffer.merchant} • ${payMethod}`,
+        time: getNowStamp(),
+        amt: `-${fmtMoney(usdAmt)}`,
+        st: "Completed",
+        pos: false,
+        hash: "0x" + Math.random().toString(16).slice(2, 10) + "..." + Math.random().toString(16).slice(2, 6)
+      });
+      showToast(`P2P Sold ${fmtMoney(usdAmt)} via ${payMethod}`);
+    }
+
+    balanceLocked = true;
+    saveState();
+    renderAll();
+    closeP2POrderModal();
+  }
+
   function populateChartPairSelect() {
     const sel = document.getElementById("chartPairSel");
     if (!sel) return;
@@ -2113,7 +2570,7 @@
 
   function syncProfileUI() {
     const cleanName = (profileData.name || "EMON HOSSEN").trim().toUpperCase();
-    const cleanSub = (profileData.sub || "Verified Account").trim();
+    const cleanSub = (profileData.sub || "Verified Account • TRC20 Ready").trim();
 
     document.getElementById("headerDisplayName").innerText = cleanName;
     document.getElementById("headerSubRole").innerText = cleanSub;
@@ -2145,7 +2602,7 @@
 
   function openProfileModal() {
     document.getElementById("profileNameInp").value = profileData.name || "EMON HOSSEN";
-    document.getElementById("profileSubInp").value = profileData.sub || "Verified Account";
+    document.getElementById("profileSubInp").value = profileData.sub || "Verified Account • TRC20 Ready";
     syncProfileUI();
     document.getElementById("profileModal").classList.add("show");
   }
@@ -2559,9 +3016,18 @@
     exchangeMode = mode;
     document.querySelectorAll(".tm-pill").forEach(p => p.classList.remove("active"));
     if (el) el.classList.add("active");
-    document.getElementById("futuresLeverageBox").style.display = mode === "Futures" ? "block" : "none";
-    document.getElementById("futuresPositionsSection").style.display = mode === "Futures" ? "block" : "none";
-    updateEstQty();
+
+    const isP2P = mode === "P2P";
+    document.getElementById("spotFuturesTerminalBox").style.display = isP2P ? "none" : "block";
+    document.getElementById("p2pTerminalBox").style.display = isP2P ? "block" : "none";
+
+    if (!isP2P) {
+      document.getElementById("futuresLeverageBox").style.display = mode === "Futures" ? "block" : "none";
+      document.getElementById("futuresPositionsSection").style.display = mode === "Futures" ? "block" : "none";
+      updateEstQty();
+    } else {
+      renderP2PList();
+    }
   }
 
   function updateLeverage(val) {
@@ -2602,6 +3068,10 @@
   function syncChartHeader() {
     const selSym = document.getElementById("chartPairSel")?.value || "BTCUSDT";
     const coin = wsCoins.find(c => c.symbol === selSym) || wsCoins[0];
+    const baseSym = coin.symbol.replace("USDT", "");
+    const logoBox = document.getElementById("chartPairLogoWrap");
+    if (logoBox) logoBox.innerHTML = getAssetLogoHtml(baseSym, coin.icon, coin.color, 28);
+
     const p = coin.price * (1 + rateBoostPct / 100);
     document.getElementById("chartLivePrice").innerText = formatCoinPrice(coin.price);
     document.getElementById("chartLivePrice").style.color = coin.up ? "var(--green)" : "var(--red)";
@@ -2613,6 +3083,7 @@
     drawTradingChart();
     updateEstQty();
     renderOpenPositions();
+    if (exchangeMode === "P2P") renderP2PList();
   }
 
   function changeChartPair() {
@@ -2839,8 +3310,9 @@
 
     const query = (document.getElementById("tokenSearchInp")?.value || "").toLowerCase().trim();
     const filteredCoins = walletCoins.filter(c => {
-      const matchTxt = !query || c.name.toLowerCase().includes(query) || c.sym.toLowerCase().includes(query);
+      const matchTxt = !query || c.name.toLowerCase().includes(query) || c.sym.toLowerCase().includes(query) || (c.net && c.net.toLowerCase().includes(query));
       if (!matchTxt) return false;
+      if (walletCategory === "trc20") return c.cat === "trc20" || c.net === "TRC20";
       if (walletCategory === "stocks") return c.cat === "stocks";
       if (walletCategory === "ai") return c.cat === "ai";
       if (walletCategory === "meme") return c.cat === "meme";
@@ -2858,16 +3330,22 @@
       const scaledQtyNum = rawQtyNum * (activeBal / (walletBalances.Spot || 1));
       const scaledQty = scaledQtyNum >= 100000 ? Math.round(scaledQtyNum).toLocaleString() : scaledQtyNum.toFixed(rawQtyNum < 1 ? 3 : 2);
       const allocPct = ((c.usd / totalCoinsUsd) * 100).toFixed(1);
-      const badgeHtml = c.cat === "stocks"
-        ? `<span class="stock-pill">STOCK</span>`
-        : (c.cat === "ai" ? `<span class="ai-pill">AI</span>` : `<span class="alloc-tag">${allocPct}%</span>`);
+      const isTrc = c.cat === "trc20" || c.net === "TRC20";
+      const badgeHtml = isTrc
+        ? `<span class="trc-pill">TRC20</span>`
+        : (c.cat === "stocks"
+          ? `<span class="stock-pill">STOCK</span>`
+          : (c.cat === "ai" ? `<span class="ai-pill">AI</span>` : `<span class="alloc-tag">${allocPct}%</span>`));
+
+      const netBadgeCls = isTrc ? "net-badge trc" : "net-badge";
+      const netBadgeTxt = isTrc ? "T" : (c.net ? c.net[0] : "B");
 
       return `
         <div class="row-box ${flashCls}" onclick="openTokenDetail('${c.sym}')">
           <div class="r-l">
             <div class="coin-av-wrap">
               ${getAssetLogoHtml(c.sym, c.icon, c.color)}
-              <div class="net-badge">${c.net ? c.net[0] : 'B'}</div>
+              <div class="${netBadgeCls}">${netBadgeTxt}</div>
             </div>
             <div>
               <div class="r-name">${c.sym} <span style="font-size:11px;color:#848E9C;font-weight:500;">${c.name}</span> ${badgeHtml}</div>
@@ -2914,6 +3392,7 @@
         const matchText = !mQuery || b.pair.toLowerCase().includes(mQuery) || b.name.toLowerCase().includes(mQuery) || b.symbol.toLowerCase().includes(mQuery);
         if (!matchText) return false;
         const pctVal = parseFloat(b.chg) || 0;
+        if (marketCategory === "trc20") return b.cat === "trc20";
         if (marketCategory === "stocks") return b.cat === "stocks";
         if (marketCategory === "ai") return b.cat === "ai";
         if (marketCategory === "gainers") return pctVal >= 2.5;
@@ -2924,9 +3403,11 @@
 
     document.getElementById("binanceRatesList").innerHTML = filteredMarkets.map((b) => {
       const flashCls = b.dir === "up" ? "flash-up" : (b.dir === "dn" ? "flash-dn" : "");
-      const badgeHtml = b.cat === "stocks"
-        ? `<span class="stock-pill">STOCK</span>`
-        : (b.cat === "ai" ? `<span class="ai-pill">AI</span>` : "");
+      const badgeHtml = b.cat === "trc20"
+        ? `<span class="trc-pill">TRC20</span>`
+        : (b.cat === "stocks"
+          ? `<span class="stock-pill">STOCK</span>`
+          : (b.cat === "ai" ? `<span class="ai-pill">AI</span>` : ""));
       const baseSym = b.symbol.replace("USDT", "");
       return `
         <div class="row-box ${flashCls}" onclick="openChartForPair('${b.symbol}')">
@@ -2969,7 +3450,7 @@
     if (activeCoin) updateLatestCandle(activeCoin.price);
 
     walletCoins.forEach((c) => {
-      if (c.sym === "USDT" || c.sym === "USDC") return;
+      if (c.sym === "USDT" || c.sym === "USDC" || c.sym === "TRC20") return;
       const swing = (Math.random() - 0.48) * 0.25;
       c.usd = Math.max(0.5, c.usd * (1 + swing / 100));
       c.dir = swing >= 0 ? "up" : "dn";
@@ -3033,6 +3514,9 @@
     if (sel && [...sel.options].some(o => o.value === symbol)) {
       sel.value = symbol;
       seedCandlesForSymbol(symbol);
+    }
+    if (exchangeMode === "P2P") {
+      setExchangeMode("Spot", document.getElementById("tmSpot"));
     }
     openPage("chart");
   }
@@ -3190,11 +3674,11 @@
     document.getElementById("scannerModal").classList.remove("show");
   }
   function simulateQrScanResult() {
-    const sampleAddr = "0x9C42e8F10A7B3D62E51984B20C7F31A6D8E4921B";
+    const sampleAddr = "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE";
     closeScannerModal();
     openSendModal();
     document.getElementById("sendAddrInp").value = sampleAddr;
-    showToast("Address Loaded");
+    showToast("TRC20 Address Loaded");
   }
 
   function openTokenDetail(sym) {
@@ -3202,7 +3686,7 @@
     if (!c) return;
     document.getElementById("tdIconWrap").innerHTML = getAssetLogoHtml(c.sym, c.icon, c.color);
     document.getElementById("tdName").innerText = c.name;
-    document.getElementById("tdNet").innerText = `${c.sym} • ${c.net || 'BEP20'}`;
+    document.getElementById("tdNet").innerText = `${c.sym} • ${c.net || 'TRC20'}`;
     document.getElementById("tdUsd").innerText = fmtMoney(c.usd * (1 + rateBoostPct / 100));
     document.getElementById("tdChg").innerText = c.chg;
     document.getElementById("tdChg").style.color = c.up ? "var(--green)" : "var(--red)";
@@ -3228,15 +3712,16 @@
   function closeSendModal() { document.getElementById("sendModal").classList.remove("show"); }
   function confirmSendCrypto() {
     const sym = document.getElementById("sendAssetSel").value;
-    const addr = (document.getElementById("sendAddrInp").value || "0x71C...89A4").trim();
+    const addr = (document.getElementById("sendAddrInp").value || "TQn9...cbLSE").trim();
     const amt = parseFloat(document.getElementById("sendAmtInp").value) || 0;
+    const netTxt = document.getElementById("sendSpeedSel").value;
     if (amt <= 0) { showToast("Enter amount"); return; }
     walletBalances[walletAccountMode] = Math.max(0, (walletBalances[walletAccountMode] || 0) - amt);
     balanceLocked = true;
     const shortAddr = addr.length > 10 ? addr.slice(0, 6) + "..." + addr.slice(-4) : addr;
     logs.unshift({
       title: `Withdraw ${sym}`,
-      sub: `To ${shortAddr}`,
+      sub: `${netTxt.split(" ")[0]} → ${shortAddr}`,
       time: getNowStamp(),
       amt: `-${fmtMoney(amt)}`,
       st: "Completed",
@@ -3249,18 +3734,24 @@
     showToast(`Sent ${fmtMoney(amt)} ${sym}`);
   }
 
-  function openReceiveModal() { document.getElementById("receiveModal").classList.add("show"); }
+  function openReceiveModal(presetNet = null) {
+    if (presetNet) {
+      document.getElementById("recvNetSel").value = presetNet;
+    }
+    updateReceiveAddress();
+    document.getElementById("receiveModal").classList.add("show");
+  }
   function closeReceiveModal() { document.getElementById("receiveModal").classList.remove("show"); }
   function updateReceiveAddress() {
     const net = document.getElementById("recvNetSel").value;
     const map = {
-      BEP20: "0x8F49e2C91B40D8E3bA91F6C427810E4B9A21C58E",
       TRC20: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+      BEP20: "0x8F49e2C91B40D8E3bA91F6C427810E4B9A21C58E",
       BTC: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
       SOL: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
       TON: "UQBx8mN92kL4pR7vT1wY6zA3cE5gH8jK2mN4pR6tV8xZ1"
     };
-    document.getElementById("recvAddrText").innerText = map[net] || map.BEP20;
+    document.getElementById("recvAddrText").innerText = map[net] || map.TRC20;
   }
   function copyReceiveAddr() {
     const txt = document.getElementById("recvAddrText").innerText;
@@ -3334,7 +3825,7 @@
     const usd = parseFloat(document.getElementById("fcUsd").value) || 3200;
     const color = document.getElementById("fcColor").value;
 
-    walletCoins.unshift({ name, net: "NYSE", sym, icon: sym[0] || "S", color, cat: "stocks", qty, usd, chg: "+4.20%", up: true, dir: "up" });
+    walletCoins.unshift({ name, net: "TRC20", sym, icon: sym[0] || "S", color, cat: "trc20", qty, usd, chg: "+4.20%", up: true, dir: "up" });
     if (!balanceLocked) walletBalances.Spot += usd;
     saveState();
     renderAll();
